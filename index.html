@@ -5,142 +5,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Candidate Information Form · DIU</title>
-<meta name="theme-color" content="#0b6e4f">
+<meta name="theme-color" content="#034EA2">
 <link rel="preconnect" href="https://script.google.com">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b6e4f%22/%3E%3Cpath d=%22M9 16.5l4.5 4.5L23 11%22 stroke=%22white%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23034EA2%22/%3E%3Cpath d=%22M9 16.5l4.5 4.5L23 11%22 stroke=%22white%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <style>
   :root {
-    --ink: #15231d; --muted: #5d6b64; --line: #d8e0dc; --bg: #f3f6f4; --card: #ffffff;
-    --brand: #0b6e4f; --brand-dark: #08543c; --brand-soft: #e3f1eb;
-    --error: #b42318; --error-soft: #fdecea; --warn: #8a5a00;
+    --ink: #1F2933; --muted: #58595B; --line: #E6E7E8; --field: #BCBEC0; --bg: #F1F2F2; --card: #fff;
+    --brand: #034EA2; --brand-dark: #023A7A; --brand-soft: #F5F9FD; --brand-tint: #D4E7F7;
+    --green: #39B54A; --green-ink: #1E7B30; --green-soft: #E4F1DE;
+    --error: #C9252C; --error-soft: #FDEDED;
     --radius: 12px;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.5 "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    font: 15px/1.55 Roboto, "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
-  header.top {
-    background: var(--brand); color: #fff; border-radius: var(--radius);
-    padding: 22px 22px 20px; margin-bottom: 16px;
+  h1, h2, h3 { font-family: Montserrat, "Noto Sans Bengali", Roboto, sans-serif; }
+
+  header.top { background: var(--brand); color: #fff; border-bottom: 4px solid var(--green); }
+  header.top .in { max-width: 760px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; gap: 16px; }
+  header.top img { height: 52px; width: auto; flex: none; }
+  header.top .tt { border-left: 1px solid rgba(255,255,255,.35); padding-left: 16px; min-width: 0; }
+  header.top h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: .2px; }
+  header.top .sub { font-size: 13px; color: var(--brand-tint); margin-top: 3px; }
+  @media (max-width: 480px) {
+    header.top .in { padding: 14px 16px; gap: 12px; }
+    header.top img { height: 40px; }
+    header.top h1 { font-size: 17px; }
+    header.top .tt { padding-left: 12px; }
   }
-  header.top .org { font-size: 14px; opacity: .85; letter-spacing: .02em; }
-  header.top h1 { margin: 4px 0 2px; font-size: 24px; line-height: 1.25; font-weight: 700; }
-  header.top .en { font-size: 15px; opacity: .9; }
-  .intro {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 14px 18px; margin-bottom: 16px; font-size: 15px; color: var(--muted);
-  }
-  .intro b { color: var(--ink); }
-  .req { color: var(--error); font-weight: 600; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px 48px; }
+  .intro { font-size: 14px; color: var(--muted); margin: 0 2px 18px; }
+  .intro .bn { color: var(--ink); }
+  .req { color: var(--error); font-weight: 500; }
 
   section.card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 18px 18px 6px; margin-bottom: 14px;
+    padding: 22px 22px 6px; margin-bottom: 16px;
   }
   section.card h2 {
-    display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px;
-    font-size: 19px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px; margin: 0 0 18px;
+    font-size: 16.5px; font-weight: 600; color: var(--brand); line-height: 1.3;
   }
   section.card h2 .num {
-    flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-soft);
-    color: var(--brand-dark); font-size: 15px; display: inline-grid; place-items: center; transform: translateY(2px);
+    flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff;
+    font: 600 14px "Noto Sans Bengali", Roboto, sans-serif; display: inline-grid; place-items: center;
   }
-  section.card h2 small { font-size: 14px; font-weight: 500; color: var(--muted); }
-  .hint { font-size: 14px; color: var(--muted); margin: -6px 0 14px; }
+  section.card h2 small { font: 400 13.5px Roboto, "Noto Sans Bengali", sans-serif; color: var(--muted); margin-left: 4px; }
+  .hint { font-size: 13.5px; color: var(--muted); margin: -6px 0 14px; }
+  @media (max-width: 480px) { section.card { padding: 18px 16px 4px; } }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .full { grid-column: 1 / -1; }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .subbox { background: var(--brand-soft); border: 1px solid var(--brand-tint); border-radius: 10px; padding: 16px 16px 0; margin-bottom: 16px; }
+  .subbox .hint { margin: 0 0 12px; color: var(--brand); }
 
-  .field { margin-bottom: 14px; }
-  .field label.lbl { display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
-  .field label.lbl .en { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+  .field { margin-bottom: 16px; }
+  .field label.lbl { display: block; font-weight: 500; font-size: 14px; margin-bottom: 6px; }
+  .field label.lbl .en { font-weight: 400; color: var(--muted); font-size: 13px; }
   input[type=text], input[type=tel], input[type=email], input[type=date], input[type=number], select, textarea {
-    width: 100%; font: inherit; color: inherit; background: #fff;
-    border: 1px solid #b9c6c0; border-radius: 9px; padding: 10px 12px; min-height: 46px;
+    width: 100%; font: inherit; font-size: 15px; color: inherit; background: #fff;
+    border: 1px solid var(--field); border-radius: 8px; padding: 10px 12px; min-height: 46px;
+    transition: border-color .15s, box-shadow .15s;
   }
-  textarea { min-height: 76px; resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+  input::placeholder, textarea::placeholder { color: #808285; }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(3,78,162,.18); }
   .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--error); background: var(--error-soft); }
-  .err { display: none; color: var(--error); font-size: 13.5px; margin-top: 4px; }
+  .err { display: none; color: var(--error); font-size: 13px; margin-top: 5px; }
   .field.has-error .err { display: block; }
 
-  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* choices as selectable cards */
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
   .choices label {
-    display: inline-flex; align-items: center; gap: 6px; border: 1px solid #b9c6c0; border-radius: 9px;
-    padding: 8px 12px; cursor: pointer; background: #fff; min-height: 44px;
+    display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; background: #fff; min-height: 52px; font-size: 14.5px;
+    transition: border-color .15s, background .15s;
   }
-  .choices input { accent-color: var(--brand); width: 18px; height: 18px; }
-  .choices label:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+  .choices label:hover { border-color: var(--field); }
+  .choices input {
+    appearance: none; -webkit-appearance: none; flex: none; width: 20px; height: 20px; margin: 0;
+    border: 2px solid #A7A9AC; border-radius: 50%; background: #fff; transition: border .15s; cursor: pointer;
+  }
+  .choices input:checked { border: 6px solid var(--brand); }
+  .choices input:focus-visible { outline: 3px solid rgba(3,78,162,.35); outline-offset: 2px; }
+  .choices label:has(input:checked) { border: 2px solid var(--brand); background: var(--brand-soft); padding: 11px 13px; }
+  .choices .two b { display: block; font-weight: 500; }
+  .choices .two small { display: block; font-size: 12.5px; color: var(--muted); }
+  .field.has-error .choices label { border-color: var(--error); }
 
   /* documents */
-  .doc { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .doc { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; }
   .doc.has-error { border-color: var(--error); background: var(--error-soft); }
   .doc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .doc-title { font-weight: 600; font-size: 15px; }
-  .doc-title .en { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; }
+  .doc-title { font-weight: 500; font-size: 14.5px; }
+  .doc-title .en { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .doc-title .how { display: block; font-weight: 400; color: var(--green-ink); font-size: 12.5px; margin-top: 2px; }
   .pick {
     flex: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-    border: 1px solid var(--brand); color: var(--brand-dark); background: #fff;
-    border-radius: 9px; padding: 8px 14px; font-weight: 600; font-size: 15px; min-height: 44px;
+    border: 1px solid var(--brand); color: var(--brand); background: #fff;
+    border-radius: 8px; padding: 8px 14px; font-weight: 500; font-size: 14px; min-height: 44px;
   }
   .pick:hover { background: var(--brand-soft); }
-  .pick input { display: none; }
+  .pick input, .slot input, .linkpick input { display: none; }
   .files { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .files:empty { display: none; }
   .files li { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 8px; padding: 6px 8px; }
-  .files .thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #dfe6e2; flex: none; display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+  .files .thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: var(--line); flex: none; display: grid; place-items: center; font-size: 11.5px; font-weight: 500; color: var(--muted); }
   .files .meta { flex: 1; min-width: 0; font-size: 14px; }
   .files .meta .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .files .meta .sz { color: var(--muted); font-size: 12.5px; }
   .files .st { font-size: 12.5px; }
   .files .st.up { color: var(--muted); }
-  .files .st.ok { color: var(--brand); font-weight: 600; }
-  .files .st.bad { color: var(--error); font-weight: 600; }
-  .files .bar2 { height: 4px; background: #dfe6e2; border-radius: 3px; overflow: hidden; margin-top: 3px; }
+  .files .st.ok { color: var(--green-ink); font-weight: 500; }
+  .files .st.bad { color: var(--error); font-weight: 500; }
+  .files .st a { color: inherit; }
+  .files .bar2 { height: 4px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 3px; }
   .files .bar2 i { display: block; height: 100%; width: 40%; background: var(--brand); animation: slide 1.1s ease-in-out infinite; }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
-  .files button { border: 0; background: none; color: var(--error); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 8px; }
+  .files .acts { display: flex; align-items: center; flex: none; }
+  .files .acts button { border: 0; background: none; font: inherit; font-size: 13.5px; cursor: pointer; padding: 8px; min-height: 40px; }
+  .files .acts .del { color: var(--error); }
+  .files .acts .recrop { color: var(--brand); }
 
-  .declare { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin: 4px 0 16px; }
-  .declare input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--brand); flex: none; }
+  /* NID: front and back slots */
+  .nid-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .slot {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    aspect-ratio: 1.586; border: 1.5px dashed #A7A9AC; border-radius: 10px; background: var(--bg);
+    cursor: pointer; color: var(--muted); font-size: 13.5px; text-align: center; overflow: hidden; padding: 8px;
+  }
+  .slot:hover { border-color: var(--brand); color: var(--brand); }
+  .slot .plus { font-size: 26px; line-height: 1; color: var(--brand); }
+  .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slot.filled { border: 2px solid var(--green); }
+  .slot .tag { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.94); color: var(--green-ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
+  .nid-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .linkpick { color: var(--brand); cursor: pointer; text-decoration: underline; }
+  .doc[data-mode=birth] .nid-only, .doc[data-mode=nid] .birth-only { display: none; }
+
+  .declare { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; margin: 6px 2px 18px; }
+  .declare input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand); flex: none; }
   .submit {
     width: 100%; border: 0; border-radius: 10px; background: var(--brand); color: #fff;
-    font: inherit; font-weight: 700; font-size: 18px; padding: 14px; cursor: pointer; min-height: 54px;
+    font: 600 17px Montserrat, "Noto Sans Bengali", Roboto, sans-serif; letter-spacing: .2px;
+    padding: 14px; cursor: pointer; min-height: 54px;
   }
   .submit:hover { background: var(--brand-dark); }
   .submit:disabled { opacity: .6; cursor: default; }
-  .formerr { display: none; background: var(--error-soft); color: var(--error); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
+  .formerr { display: none; background: var(--error-soft); color: var(--error); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 14.5px; }
 
   /* overlay */
-  .overlay { position: fixed; inset: 0; background: rgba(21,35,29,.55); display: none; place-items: center; padding: 16px; z-index: 10; }
+  .overlay { position: fixed; inset: 0; background: rgba(14,27,43,.55); display: none; place-items: center; padding: 16px; z-index: 10; }
   .overlay.show { display: grid; }
-  .panel { background: #fff; border-radius: 14px; padding: 22px; width: min(420px, 100%); text-align: center; }
-  .panel h3 { margin: 0 0 6px; font-size: 19px; }
-  .panel p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .panel { background: #fff; border-radius: 14px; padding: 24px; width: min(420px, 100%); text-align: center; }
+  .panel h3 { margin: 0 0 6px; font-size: 18px; color: var(--brand); }
+  .panel p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
   .bar { height: 10px; background: var(--bg); border-radius: 6px; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .3s; }
-  .panel .small { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .panel .small { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
-  .done { display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; text-align: center; }
-  .done .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: inline-grid; place-items: center; font-size: 34px; margin-bottom: 8px; }
-  .done h2 { margin: 0 0 6px; }
-  .done .code { display: inline-block; margin: 10px 0; font-size: 22px; font-weight: 700; letter-spacing: .06em; background: var(--bg); padding: 6px 14px; border-radius: 8px; }
+  .done { display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 22px; text-align: center; }
+  .done .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--green-soft); color: var(--green-ink); display: inline-grid; place-items: center; font-size: 32px; margin-bottom: 8px; }
+  .done h2 { margin: 0 0 6px; color: var(--brand); }
+  .done .code { display: inline-block; margin: 10px 0; font: 700 22px Montserrat, Roboto, sans-serif; letter-spacing: .06em; background: var(--bg); padding: 6px 14px; border-radius: 8px; }
   .closed { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; text-align: center; }
   .hidden { display: none !important; }
+
+  /* cropper screen */
+  .crop { position: fixed; inset: 0; z-index: 20; background: #0E1B2B; color: #fff; display: none; flex-direction: column; --bright: 1; }
+  .crop.show { display: flex; }
+  .crop-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; max-width: 760px; width: 100%; margin: 0 auto; }
+  .crop-top h3 { margin: 0; font-size: 16px; font-weight: 600; text-align: center; line-height: 1.3; }
+  .crop-top h3 small { display: block; font: 400 12.5px Roboto, "Noto Sans Bengali", sans-serif; color: #9AC8EC; }
+  .crop-top button { min-height: 44px; border-radius: 8px; font: 500 14.5px Roboto, "Noto Sans Bengali", sans-serif; padding: 0 14px; cursor: pointer; flex: none; }
+  #cropCancel { background: transparent; border: 1px solid #3A4A5E; color: #D4E7F7; }
+  #cropSave { background: var(--green); border: 0; color: #0E1B2B; font-weight: 600; }
+  .crop-stage { flex: 1; min-height: 0; margin: 0 14px; position: relative; }
+  .crop-stage img { display: block; max-width: 100%; }
+  .crop-tools { padding: 12px 16px 18px; max-width: 560px; width: 100%; margin: 0 auto; display: grid; gap: 10px; }
+  .crop-hint { font-size: 13px; color: #BCBEC0; text-align: center; }
+  .crop-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; font-size: 13px; color: #BCBEC0; }
+  .crop-row input { width: 100%; accent-color: #53B7E8; min-height: 32px; }
+  .crop-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .crop-btns button { min-height: 44px; border: 1px solid #3A4A5E; border-radius: 10px; background: transparent; color: #fff; font: 500 14px Roboto, "Noto Sans Bengali", sans-serif; cursor: pointer; }
+  .crop .cropper-canvas img, .crop .cropper-view-box img { filter: brightness(var(--bright)); }
+  .crop .cropper-view-box { outline: 2px solid #fff; outline-color: rgba(255,255,255,.95); }
+  .crop .cropper-line, .crop .cropper-point { background-color: #fff; }
+  .crop .cropper-modal { background-color: #0E1B2B; opacity: .62; }
+  @media (prefers-reduced-motion: reduce) { .files .bar2 i { animation: none; width: 100%; opacity: .5; } }
 </style>
 </head>
 <body>
+<header class="top"><div class="in">
+  <img src="data:image/png;base64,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" alt="Daffodil HR" width="77" height="52">
+  <div class="tt">
+    <h1>Candidate Information Form</h1>
+    <div class="sub">প্রার্থীর তথ্য ফরম · HR Office, <span id="orgTitle">Daffodil International University</span></div>
+  </div>
+</div></header>
 <div class="wrap">
-  <header class="top">
-    <div class="org" id="orgTitle"></div>
-    <h1>নিয়োগপ্রাপ্ত প্রার্থীর তথ্য ফরম</h1>
-    <div class="en">Candidate Information Form</div>
-  </header>
 
   <div class="closed hidden" id="closedBox">
     <h2>ফর্মটি বর্তমানে বন্ধ আছে</h2>
@@ -149,8 +221,8 @@
 
   <form id="form" novalidate>
     <div class="intro">
-      এই ফরমটি সুপারভাইজার বা বিভাগীয় কো-অর্ডিনেটর পূরণ করবেন। প্রার্থীর তথ্য তার জাতীয় পরিচয়পত্র ও সনদ অনুযায়ী লিখুন। <span class="req">*</span> চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে।<br>
-      <span style="font-size:14px">To be filled in by the supervisor or department coordinator. Write the candidate's details exactly as on their NID and certificates. Fields marked <span class="req">*</span> are required. Phone photos of documents are fine.</span>
+      <span class="bn">এই ফরমটি সুপারভাইজার বা বিভাগীয় কো-অর্ডিনেটর পূরণ করবেন। প্রার্থীর তথ্য তার জাতীয় পরিচয়পত্র ও সনদ অনুযায়ী লিখুন। <span class="req">*</span> চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে।</span><br>
+      <span>To be filled in by the supervisor or department coordinator. Write the candidate's details exactly as on their NID and certificates. Fields marked <span class="req">*</span> are required. Phone photos of documents are fine.</span>
     </div>
 
     <section class="card">
@@ -180,15 +252,15 @@
         <div class="field full" data-f="appointmentType">
           <label class="lbl">নতুন পদ না প্রতিস্থাপন? <span class="req">*</span> <span class="en">New position or replacement?</span></label>
           <div class="choices">
-            <label><input type="radio" name="appointmentType" value="New"> নতুন পদ / New</label>
-            <label><input type="radio" name="appointmentType" value="Replacement"> প্রতিস্থাপন / Replacement</label>
+            <label><input type="radio" name="appointmentType" value="New"><span class="two"><b>New position</b><small>নতুন পদ</small></span></label>
+            <label><input type="radio" name="appointmentType" value="Replacement"><span class="two"><b>Replacement</b><small>প্রতিস্থাপন</small></span></label>
           </div>
           <div class="err">একটি বেছে নিন / Choose one</div>
         </div>
         <p class="hint full hidden" id="newNote" style="margin-top:-4px">নতুন পদের অনুমোদন এইচআর অফিস যুক্ত করবে, এখানে আর কিছু লাগবে না। · HR will attach the approval for a new position; nothing more is needed here.</p>
       </div>
-      <div class="grid hidden" id="replaceBox">
-        <p class="hint full" style="margin-top:-4px"><b>যার স্থলে নিয়োগ</b> · Employee being replaced</p>
+      <div class="grid subbox hidden" id="replaceBox">
+        <p class="hint full"><b>যার স্থলে নিয়োগ</b> · Employee being replaced</p>
         <div class="field" data-f="replacedName">
           <label class="lbl" for="replacedName">পূর্ববর্তী কর্মীর নাম <span class="req">*</span> <span class="en">Previous employee's name</span></label>
           <input type="text" id="replacedName" name="replacedName">
@@ -476,7 +548,7 @@
 
     <section class="card">
       <h2><span class="num"></span><span>কাগজপত্র <small>Documents</small></span></h2>
-      <p class="hint">ছবি বা PDF দিন। একাধিক পাতা হলে সব পাতা যোগ করুন। · Photo or PDF; add every page.</p>
+      <p class="hint">মোবাইলে তোলা ছবি দিলেই হবে। ছবি PNG এবং বাকি কাগজ PDF হিসেবে সংরক্ষণ হবে। · Phone photos are fine: the photo is saved as PNG and every other document as PDF.</p>
       <div id="docs"></div>
     </section>
 
@@ -504,6 +576,24 @@
     <p id="ovText">Please keep this page open.</p>
     <div class="bar"><i id="ovBar"></i></div>
     <div class="small" id="ovSmall"></div>
+  </div>
+</div>
+
+<div class="crop" id="crop" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+  <div class="crop-top">
+    <button type="button" id="cropCancel">বাতিল · Cancel</button>
+    <h3 id="cropTitle"></h3>
+    <button type="button" id="cropSave">সংরক্ষণ · Save</button>
+  </div>
+  <div class="crop-stage"><img id="cropImg" alt="Picture being cropped"></div>
+  <div class="crop-tools">
+    <div class="crop-hint">টেনে সরান, ফ্রেমের কোণা টেনে মাপ ঠিক করুন · Drag to move · drag the corners to resize</div>
+    <label class="crop-row">জুম · Zoom <input type="range" id="cropZoom" min="0" max="100" value="0"></label>
+    <label class="crop-row">উজ্জ্বলতা · Brightness <input type="range" id="cropBright" min="60" max="160" value="100"></label>
+    <div class="crop-btns">
+      <button type="button" id="cropRotate">↻ ঘোরান · Rotate</button>
+      <button type="button" id="cropReset">আগের মতো · Reset</button>
+    </div>
   </div>
 </div>
 
@@ -587,20 +677,37 @@ function applyConfig(c, first) {
 
 function buildDocs() {
   $('docs').innerHTML = CONFIG.documents.map(function (d) {
-    return '<div class="doc" data-doc="' + d.key + '" id="doc_' + d.key + '">' +
-      '<div class="doc-head"><div class="doc-title">' + esc(d.bn) +
-      (d.required === true ? ' <span class="req">*</span>' : '') +
-      (d.required === 'driver' ? ' <span class="req driver-star hidden">*</span>' : '') +
-      '<span class="en">' + esc(d.en) + '</span></div>' +
-      '<label class="pick">＋ ফাইল যোগ করুন<input type="file" accept="' + d.accept + '"' + (d.multiple ? ' multiple' : '') + '></label></div>' +
-      '<ul class="files"></ul><div class="err" style="margin-top:6px">এই কাগজটি প্রয়োজন / This document is required</div></div>';
+    var star = (d.required === true ? ' <span class="req">*</span>' : '') +
+      (d.required === 'driver' ? ' <span class="req driver-star hidden">*</span>' : '');
+    var how = d.key === 'photo' ? 'ফ্রেমে কেটে PNG হিসেবে সংরক্ষণ হবে · You crop it, it is saved as PNG'
+      : d.key === 'nid' ? '' : 'ছবি দিলে PDF হয়ে যাবে · Photos are saved as PDF';
+    var head = '<div class="doc-head"><div class="doc-title">' + esc(d.bn) + star + '<span class="en">' + esc(d.en) + '</span>' +
+      (how ? '<span class="how">' + how + '</span>' : '') + '</div>' +
+      '<label class="pick' + (d.key === 'nid' ? ' birth-only' : '') + '">＋ ফাইল যোগ করুন<input type="file" data-pick accept="' +
+      d.accept + '"' + (d.multiple ? ' multiple' : '') + '></label></div>';
+    var nid = d.key !== 'nid' ? '' :
+      '<div class="nid-only"><div class="nid-slots">' +
+      '<label class="slot" id="slot_front"><input type="file" accept="image/*" data-side="front"><span class="plus">＋</span><span>সামনের দিক<br>Front side</span></label>' +
+      '<label class="slot" id="slot_back"><input type="file" accept="image/*" data-side="back"><span class="plus">＋</span><span>পেছনের দিক<br>Back side</span></label>' +
+      '</div><div class="nid-note"><span id="nidNote">দুই পাশ কেটে এক পাতার PDF হবে · Both sides are cropped and joined into one PDF page.</span> ' +
+      '<label class="linkpick">PDF আছে? · Have a PDF?<input type="file" data-pick accept="application/pdf,image/*" multiple></label></div></div>';
+    return '<div class="doc" data-doc="' + d.key + '" id="doc_' + d.key + '"' + (d.key === 'nid' ? ' data-mode="nid"' : '') + '>' +
+      head + nid + '<ul class="files"></ul><div class="err" style="margin-top:6px">এই কাগজটি প্রয়োজন / This document is required</div></div>';
   }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.doc input[type=file]'), function (inp) {
+  Array.prototype.forEach.call(document.querySelectorAll('.doc input[data-pick]'), function (inp) {
     inp.addEventListener('change', function () {
       addFiles(inp.closest('.doc').dataset.doc, Array.prototype.slice.call(inp.files));
       inp.value = '';
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.slot input'), function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files[0]; inp.value = '';
+      if (f) cropNidSide(inp.dataset.side, f);
+    });
+  });
+  // Load the cropping tool in the background, so it opens at once when a photo is picked.
+  setTimeout(function () { loadCropper().catch(function () {}); }, 1500);
 }
 
 function isDriver() { return /driver/i.test(positionValue()); }
@@ -631,26 +738,118 @@ function onIdType() {
   var birth = document.querySelector('input[name=idType]:checked').value !== 'NID';
   $('nidLabel').textContent = birth ? 'জন্ম নিবন্ধন নম্বর' : 'এনআইডি নম্বর';
   $('nidLabelEn').textContent = birth ? 'Birth certificate number' : 'NID number';
+  var nd = $('doc_nid'); if (nd) nd.dataset.mode = birth ? 'birth' : 'nid';
 }
 
-/* ---------- files: uploaded in the background as soon as they are picked ---------- */
+/* ---------- files: prepared in the browser, then uploaded in the background ---------- */
+// Photo: cropped on screen, saved as PNG. NID: front and back cropped, joined into a one-page PDF.
+// Any other photo of a document is saved as a PDF. PDF and Word files are uploaded as they are.
+var PHOTO = { ratio: 3 / 4, w: 600, h: 800, title: 'ছবি কাটুন', en: 'Passport-size photo' };
+var NID_SIDE = { ratio: 85.6 / 54, w: 1012, h: 638 };
+var nidSides = { front: null, back: null };
+var preparing = 0;          // files still being cropped or turned into PDF
+
+function docOf(key) { return CONFIG.documents.filter(function (d) { return d.key === key; })[0]; }
+function isImageFile(f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name); }
+
 function addFiles(key, list) {
-  var doc = CONFIG.documents.filter(function (d) { return d.key === key; })[0];
-  var maxBytes = CONFIG.maxFileMb * 1048576;
-  list.forEach(function (file) {
-    var okType = /^image\//.test(file.type) || file.type === 'application/pdf' || /\.(docx?|pdf)$/i.test(file.name);
-    if (!okType) { alert('এই ধরনের ফাইল দেওয়া যাবে না: ' + file.name + '\nOnly photos, PDF or Word files.'); return; }
-    prepareFile(file).then(function (item) {
-      if (item.size > maxBytes) { alert('ফাইলটি অনেক বড় (' + fmtSize(item.size) + '): ' + file.name + '\nMaximum ' + CONFIG.maxFileMb + ' MB.'); return; }
-      if (!doc.multiple) (files[key] || []).slice().forEach(function (old) { removeItem(key, old); });
-      item.docKey = key;
-      item.status = 'queued';
-      (files[key] = files[key] || []).push(item);
-      renderFiles(key);
-      queue.push(item);
-      pump();
-    });
+  var doc = docOf(key), maxBytes = CONFIG.maxFileMb * 1048576;
+  list = list.filter(function (f) {
+    var ok = isImageFile(f) || f.type === 'application/pdf' || /\.(docx?|pdf)$/i.test(f.name);
+    if (!ok) alert('এই ধরনের ফাইল দেওয়া যাবে না: ' + f.name + '\nOnly photos, PDF or Word files.');
+    return ok;
   });
+  var images = list.filter(isImageFile), others = list.filter(function (f) { return !isImageFile(f); });
+  if (key === 'photo') { if (images[0]) cropPhoto(images[0]); return; }
+  others.forEach(function (f) {
+    if (f.size > maxBytes) { alert('ফাইলটি অনেক বড় (' + fmtSize(f.size) + '): ' + f.name + '\nMaximum ' + CONFIG.maxFileMb + ' MB.'); return; }
+    finishItem(startItem(key, f.name, f.type || guessType(f.name)), f, '');
+  });
+  if (images.length) {
+    var item = startItem(key, doc.file + '.pdf', 'application/pdf');
+    imagesToPdf(images).then(function (r) { finishItem(item, r.blob, r.preview); }, function (e) { failItem(item, e); });
+  }
+}
+
+function cropPhoto(file) {
+  cropImage(file, PHOTO).then(function (c) {
+    if (!c) return;
+    var item = startItem('photo', 'Photo.png', 'image/png', { source: file });
+    canvasBlob(c, 'image/png').then(function (b) { finishItem(item, b, thumbOf(c)); }, function (e) { failItem(item, e); });
+  });
+}
+
+function cropNidSide(side, file) {
+  var front = side === 'front';
+  cropImage(file, { ratio: NID_SIDE.ratio, w: NID_SIDE.w, h: NID_SIDE.h,
+    title: front ? 'এনআইডি — সামনের দিক' : 'এনআইডি — পেছনের দিক', en: front ? 'NID front side' : 'NID back side' })
+    .then(function (c) {
+      if (!c) return;
+      nidSides[side] = c;
+      drawSlot(side, c);
+      if (nidSides.front && nidSides.back) makeNidPdf();
+    });
+}
+function drawSlot(side, c) {
+  var slot = $('slot_' + side);
+  Array.prototype.forEach.call(slot.querySelectorAll('img,.tag'), function (el) { el.remove(); });
+  slot.classList.toggle('filled', !!c);
+  if (!c) return;
+  var img = new Image(); img.alt = ''; img.src = c.toDataURL('image/jpeg', 0.7);
+  var tag = document.createElement('span'); tag.className = 'tag';
+  tag.textContent = side === 'front' ? '✓ সামনে · Front' : '✓ পেছনে · Back';
+  slot.appendChild(img); slot.appendChild(tag);
+  var other = side === 'front' ? 'back' : 'front';
+  $('nidNote').textContent = nidSides[other] ? 'দুই পাশ এক পাতার PDF হয়েছে · Both sides joined into one PDF page.' :
+    (other === 'back' ? 'এবার পেছনের দিক দিন · Now add the back side.' : 'এবার সামনের দিক দিন · Now add the front side.');
+}
+function resetNid() {
+  nidSides = { front: null, back: null };
+  if ($('slot_front')) { drawSlot('front', null); drawSlot('back', null); }
+  if ($('nidNote')) $('nidNote').textContent = 'দুই পাশ কেটে এক পাতার PDF হবে · Both sides are cropped and joined into one PDF page.';
+}
+function makeNidPdf() {
+  var item = startItem('nid', 'NID.pdf', 'application/pdf', { tag: 'nid' });
+  Promise.all([canvasJpeg(nidSides.front), canvasJpeg(nidSides.back)]).then(function (j) {
+    var W = 595.28, H = 841.89, w = 430, h = w * NID_SIDE.h / NID_SIDE.w, x = (W - w) / 2, top = H - 72;
+    var blob = buildPdf([{ w: W, h: H, images: [
+      { data: j[0], pw: NID_SIDE.w, ph: NID_SIDE.h, x: x, y: top - h, w: w, h: h },
+      { data: j[1], pw: NID_SIDE.w, ph: NID_SIDE.h, x: x, y: top - 2 * h - 36, w: w, h: h }] }]);
+    finishItem(item, blob, thumbOf(nidSides.front));
+  }).catch(function (e) { failItem(item, e); });
+}
+
+/* one entry in a document's file list */
+function startItem(key, name, type, opts) {
+  opts = opts || {};
+  var doc = docOf(key);
+  (files[key] || []).slice().forEach(function (old) {
+    if (!doc.multiple || (opts.tag && old.tag === opts.tag)) removeItem(key, old);
+  });
+  var item = { docKey: key, name: name, type: type, size: 0, blob: null, preview: '', status: 'preparing', tag: opts.tag, source: opts.source };
+  (files[key] = files[key] || []).push(item);
+  preparing++;
+  renderFiles(key);
+  return item;
+}
+function finishItem(item, blob, preview) {
+  preparing--;
+  if (item.removed) { pump(); return; }
+  if (blob.size > CONFIG.maxFileMb * 1048576) {
+    alert('ফাইলটি অনেক বড় (' + fmtSize(blob.size) + '): ' + item.name + '\nMaximum ' + CONFIG.maxFileMb + ' MB.');
+    removeItem(item.docKey, item); pump(); return;
+  }
+  item.blob = blob; item.size = blob.size; item.preview = preview || '';
+  item.status = 'queued';
+  renderFiles(item.docKey);
+  queue.push(item);
+  pump();
+}
+function failItem(item, e) {
+  preparing--;
+  item.status = 'error'; item.error = (e && e.message) || String(e);
+  renderFiles(item.docKey);
+  pump();
 }
 
 function pump() {
@@ -660,7 +859,7 @@ function pump() {
     active++;
     uploadItem(item).then(function () { active--; pump(); }, function () { active--; pump(); });
   }
-  if (!active && !queue.length && window.__idle) { var cb = window.__idle; window.__idle = null; cb(); }
+  if (!active && !queue.length && !preparing && window.__idle) { var cb = window.__idle; window.__idle = null; cb(); }
 }
 
 function uploadItem(item) {
@@ -686,42 +885,188 @@ function uploadItem(item) {
     });
 }
 
-function removeItem(key, item) {
+function removeItem(key, item, byUser) {
   item.removed = true;
   files[key] = (files[key] || []).filter(function (x) { return x !== item; });
   if (item.fileId) forgetOnServer(item);
+  if (byUser && item.tag === 'nid') resetNid();
   renderFiles(key);
 }
 function forgetOnServer(item) {
   session().then(function (s) { return call('remove', { sid: s.sid, key: s.key, fileId: item.fileId }); }).catch(function () {});
 }
-function retryItem(item) { item.status = 'queued'; queue.push(item); renderFiles(item.docKey); pump(); }
+function retryItem(item) {
+  if (!item.blob) return; // a file that could not be read has nothing to send
+  item.status = 'queued'; queue.push(item); renderFiles(item.docKey); pump();
+}
 
-// Shrink large phone photos so uploads are quick on mobile data.
-function prepareFile(file) {
-  var base = { name: file.name, type: file.type || guessType(file.name), size: file.size, blob: file, preview: '' };
-  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return Promise.resolve(base);
-  return new Promise(function (resolve) {
-    var url = URL.createObjectURL(file);
-    var img = new Image();
+/* ---------- pictures and PDF ---------- */
+function fileToCanvas(file, max) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var max = 1800, w = img.naturalWidth, h = img.naturalHeight;
-      var scale = Math.min(1, max / Math.max(w, h));
-      if (scale === 1 && file.size < 900 * 1024) { base.preview = url; return resolve(base); }
+      var s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
       var c = document.createElement('canvas');
-      c.width = Math.round(w * scale); c.height = Math.round(h * scale);
-      var ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob(function (blob) {
-        if (!blob || blob.size >= file.size) { base.preview = url; return resolve(base); }
-        resolve({ name: file.name.replace(/\.\w+$/, '') + '.jpg', type: 'image/jpeg', size: blob.size, blob: blob, preview: URL.createObjectURL(blob) });
-      }, 'image/jpeg', 0.85);
+      c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+      var x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c);
     };
-    img.onerror = function () { resolve(base); };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Could not open ' + file.name)); };
     img.src = url;
   });
 }
+function thumbOf(c) {
+  var t = document.createElement('canvas'), s = 96 / Math.max(c.width, c.height);
+  t.width = Math.max(1, Math.round(c.width * s)); t.height = Math.max(1, Math.round(c.height * s));
+  t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+  return t.toDataURL('image/jpeg', 0.75);
+}
+function canvasBlob(c, type, q) {
+  return new Promise(function (resolve, reject) {
+    c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Could not save the picture')); }, type, q);
+  });
+}
+function canvasJpeg(c) {
+  return canvasBlob(c, 'image/jpeg', 0.88).then(function (b) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(new Uint8Array(r.result)); };
+      r.onerror = reject;
+      r.readAsArrayBuffer(b);
+    });
+  });
+}
+// Each picture on its own A4 page (landscape pictures on a landscape page), with a small margin.
+function imagesToPdf(list) {
+  var pages = [], preview = '';
+  return list.reduce(function (p, f) {
+    return p.then(function () { return fileToCanvas(f, 1800); }).then(function (c) {
+      if (!preview) preview = thumbOf(c);
+      return canvasJpeg(c).then(function (data) {
+        var land = c.width > c.height, W = land ? 841.89 : 595.28, H = land ? 595.28 : 841.89, m = 28;
+        var s = Math.min((W - 2 * m) / c.width, (H - 2 * m) / c.height), w = c.width * s, h = c.height * s;
+        pages.push({ w: W, h: H, images: [{ data: data, pw: c.width, ph: c.height, x: (W - w) / 2, y: (H - h) / 2, w: w, h: h }] });
+      });
+    });
+  }, Promise.resolve()).then(function () { return { blob: buildPdf(pages), preview: preview }; });
+}
+// A small PDF writer: pages of JPEG pictures. pages = [{w, h, images: [{data, pw, ph, x, y, w, h}]}], sizes in points.
+function buildPdf(pages) {
+  var parts = [], len = 0, offsets = [], objs = [], next = 3, kids = [];
+  function bytes(str) { var a = new Uint8Array(str.length); for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 255; return a; }
+  function add(x) { var b = typeof x === 'string' ? bytes(x) : x; parts.push(b); len += b.length; }
+  function n(v) { return (Math.round(v * 100) / 100).toString(); }
+  pages.forEach(function (pg) {
+    var pageNo = next++, contentNo = next++, imgNos = pg.images.map(function () { return next++; });
+    kids.push(pageNo + ' 0 R');
+    var xo = pg.images.map(function (im, i) { return '/Im' + i + ' ' + imgNos[i] + ' 0 R'; }).join(' ');
+    objs.push({ no: pageNo, body: ['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + n(pg.w) + ' ' + n(pg.h) + '] /Resources << /XObject << ' + xo + ' >> >> /Contents ' + contentNo + ' 0 R >>'] });
+    var cs = pg.images.map(function (im, i) { return 'q ' + n(im.w) + ' 0 0 ' + n(im.h) + ' ' + n(im.x) + ' ' + n(im.y) + ' cm /Im' + i + ' Do Q'; }).join('\n');
+    objs.push({ no: contentNo, body: ['<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'] });
+    pg.images.forEach(function (im, i) {
+      objs.push({ no: imgNos[i], body: ['<< /Type /XObject /Subtype /Image /Width ' + im.pw + ' /Height ' + im.ph +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.data.length + ' >>\nstream\n', im.data, '\nendstream'] });
+    });
+  });
+  objs.push({ no: 1, body: ['<< /Type /Catalog /Pages 2 0 R >>'] });
+  objs.push({ no: 2, body: ['<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>'] });
+  objs.sort(function (a, b) { return a.no - b.no; });
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  objs.forEach(function (o) { offsets[o.no] = len; add(o.no + ' 0 obj\n'); o.body.forEach(add); add('\nendobj\n'); });
+  var xref = len;
+  add('xref\n0 ' + next + '\n0000000000 65535 f \n');
+  for (var i = 1; i < next; i++) add(('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n');
+  add('trailer\n<< /Size ' + next + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+/* ---------- the cropping screen (Cropper.js, loaded when first needed) ---------- */
+var cropperLoad = null;
+function loadCropper() {
+  if (window.Cropper) return Promise.resolve();
+  if (cropperLoad) return cropperLoad;
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.';
+  cropperLoad = new Promise(function (resolve, reject) {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'css'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = base + 'js'; s.async = true;
+    s.onload = function () { window.Cropper ? resolve() : reject(new Error('Cropper missing')); };
+    s.onerror = function () { cropperLoad = null; reject(new Error('Cropper did not load')); };
+    document.head.appendChild(s);
+  });
+  return cropperLoad;
+}
+// Resolves with the cropped canvas, or null if the person cancels.
+function cropImage(file, o) {
+  return loadCropper().then(function () { return openCropper(file, o); }, function () {
+    // No cropping tool (no internet to the library): crop the centre automatically.
+    return fileToCanvas(file, 2400).then(function (c) { return centerCrop(c, o); }, function () {
+      alert('ছবিটি খোলা যায়নি · This photo could not be opened. Please use a JPG or PNG photo.'); return null;
+    });
+  });
+}
+function centerCrop(src, o) {
+  var cw = Math.min(src.width, src.height * o.ratio), ch = cw / o.ratio;
+  var c = document.createElement('canvas'); c.width = o.w; c.height = o.h;
+  var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.w, o.h);
+  x.drawImage(src, (src.width - cw) / 2, (src.height - ch) / 2, cw, ch, 0, 0, o.w, o.h);
+  return c;
+}
+function brighten(c, k) {
+  var x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (var i = 0; i < p.length; i += 4) { p[i] = Math.min(255, p[i] * k); p[i + 1] = Math.min(255, p[i + 1] * k); p[i + 2] = Math.min(255, p[i + 2] * k); }
+  x.putImageData(d, 0, 0);
+}
+function openCropper(file, o) {
+  return new Promise(function (resolve) {
+    var box = $('crop'), img = $('cropImg'), url = URL.createObjectURL(file), cr = null, fit = 1, bright = 100, closed = false;
+    var lastFocus = document.activeElement;
+    $('cropTitle').innerHTML = esc(o.title) + '<small>' + esc(o.en) + '</small>';
+    $('cropZoom').value = 0; $('cropBright').value = 100; box.style.setProperty('--bright', 1);
+    box.classList.add('show'); document.body.style.overflow = 'hidden';
+    $('cropSave').focus();
+    function onKey(e) { if (e.key === 'Escape') close(null); }
+    document.addEventListener('keydown', onKey);
+    function close(result) {
+      if (closed) return; closed = true;
+      document.removeEventListener('keydown', onKey);
+      if (cr) cr.destroy();
+      img.onload = img.onerror = null; img.removeAttribute('src'); URL.revokeObjectURL(url);
+      box.classList.remove('show'); document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+      resolve(result);
+    }
+    img.onerror = function () { alert('ছবিটি খোলা যায়নি · This photo could not be opened. Please use a JPG or PNG photo.'); close(null); };
+    img.onload = function () {
+      img.onload = null;
+      cr = new Cropper(img, {
+        aspectRatio: o.ratio, viewMode: 1, dragMode: 'move', autoCropArea: 0.9, background: false,
+        toggleDragModeOnDblclick: false, restore: false,
+        ready: function () { fit = cr.getCanvasData().width / cr.getImageData().naturalWidth; },
+        zoom: function (e) { $('cropZoom').value = Math.max(0, Math.min(100, Math.round((e.detail.ratio / fit - 1) * 50))); }
+      });
+    };
+    img.src = url;
+    $('cropZoom').oninput = function () { if (cr) cr.zoomTo(fit * (1 + Number(this.value) / 50)); };
+    $('cropBright').oninput = function () { bright = Number(this.value); box.style.setProperty('--bright', bright / 100); };
+    $('cropRotate').onclick = function () { if (cr) cr.rotate(90); };
+    $('cropReset').onclick = function () {
+      if (cr) cr.reset();
+      bright = 100; $('cropBright').value = 100; $('cropZoom').value = 0; box.style.setProperty('--bright', 1);
+    };
+    $('cropCancel').onclick = function () { close(null); };
+    $('cropSave').onclick = function () {
+      if (!cr) return;
+      var c = cr.getCroppedCanvas({ width: o.w, height: o.h, fillColor: '#fff', imageSmoothingEnabled: true, imageSmoothingQuality: 'high' });
+      if (!c) return;
+      if (bright !== 100) brighten(c, bright / 100);
+      close(c);
+    };
+  });
+}
+
 function guessType(n) {
   if (/\.pdf$/i.test(n)) return 'application/pdf';
   if (/\.docx$/i.test(n)) return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -738,19 +1083,26 @@ function toBase64(blob) {
 }
 function renderFiles(key) {
   var box = $('doc_' + key);
-  if ((files[key] || []).length) box.classList.remove('has-error');
   var list = files[key] || [];
+  if (list.length) box.classList.remove('has-error');
   box.querySelector('.files').innerHTML = list.map(function (f, i) {
     var thumb = f.preview ? '<img class="thumb" src="' + f.preview + '" alt="">' :
-      '<span class="thumb">' + (/pdf/.test(f.type) ? 'PDF' : 'DOC') + '</span>';
+      '<span class="thumb">' + (/pdf/.test(f.type) ? 'PDF' : /^image\//.test(f.type) ? 'IMG' : 'DOC') + '</span>';
     var st = f.status === 'done' ? '<div class="st ok">✓ আপলোড হয়েছে · Uploaded</div>' :
+      f.status === 'preparing' ? '<div class="st up">' + (/pdf/.test(f.type) ? 'PDF তৈরি হচ্ছে… · Making PDF' : 'তৈরি হচ্ছে… · Preparing') + '</div><div class="bar2"><i></i></div>' :
+      f.status === 'error' && !f.blob ? '<div class="st bad">ফাইলটি পড়া যায়নি, মুছে আবার দিন · Could not read this file. Remove it and add it again.</div>' :
       f.status === 'error' ? '<div class="st bad">আপলোড হয়নি · Failed — <a href="#" data-retry="' + i + '">আবার চেষ্টা / Retry</a></div>' :
       '<div class="st up">আপলোড হচ্ছে… · Uploading</div><div class="bar2"><i></i></div>';
-    return '<li>' + thumb + '<div class="meta"><div class="nm">' + esc(f.name) + '</div><div class="sz">' + fmtSize(f.size) + '</div>' + st + '</div>' +
-      '<button type="button" data-i="' + i + '">মুছুন</button></li>';
+    return '<li>' + thumb + '<div class="meta"><div class="nm">' + esc(f.name) + '</div>' +
+      (f.size ? '<div class="sz">' + fmtSize(f.size) + '</div>' : '') + st + '</div><div class="acts">' +
+      (f.source ? '<button type="button" class="recrop" data-recrop="' + i + '">আবার কাটুন</button>' : '') +
+      '<button type="button" class="del" data-i="' + i + '">মুছুন</button></div></li>';
   }).join('');
-  Array.prototype.forEach.call(box.querySelectorAll('.files button'), function (b) {
-    b.onclick = function () { removeItem(key, list[Number(b.dataset.i)]); };
+  Array.prototype.forEach.call(box.querySelectorAll('.files .del'), function (b) {
+    b.onclick = function () { removeItem(key, list[Number(b.dataset.i)], true); };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-recrop]'), function (b) {
+    b.onclick = function () { cropPhoto(list[Number(b.dataset.recrop)].source); };
   });
   Array.prototype.forEach.call(box.querySelectorAll('[data-retry]'), function (a) {
     a.onclick = function (e) { e.preventDefault(); retryItem(list[Number(a.dataset.retry)]); };
@@ -761,7 +1113,7 @@ function allItems() {
 }
 function waitForUploads() {
   return new Promise(function (resolve) {
-    if (!active && !queue.length) return resolve();
+    if (!active && !queue.length && !preparing) return resolve();
     window.__idle = resolve;
   });
 }
