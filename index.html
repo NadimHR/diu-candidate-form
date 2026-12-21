@@ -826,7 +826,8 @@ function startItem(key, name, type, opts) {
   (files[key] || []).slice().forEach(function (old) {
     if (!doc.multiple || (opts.tag && old.tag === opts.tag)) removeItem(key, old);
   });
-  var item = { docKey: key, name: name, type: type, size: 0, blob: null, preview: '', status: 'preparing', tag: opts.tag, source: opts.source };
+  var item = { docKey: key, name: name, type: type, size: 0, blob: null, preview: '', status: 'preparing', tag: opts.tag, source: opts.source,
+    uid: String(Date.now()) + String(Math.floor(Math.random() * 1000) + 1000).slice(1) }; // same uid on every retry
   (files[key] = files[key] || []).push(item);
   preparing++;
   renderFiles(key);
@@ -868,7 +869,7 @@ function uploadItem(item) {
   var attempt = function () {
     return session().then(function (s) {
       return toBase64(item.blob).then(function (b64) {
-        return call('upload', { sid: s.sid, key: s.key, docKey: item.docKey, fileName: item.name, mimeType: item.type, data: b64 });
+        return call('upload', { sid: s.sid, key: s.key, docKey: item.docKey, fileName: item.name, mimeType: item.type, uid: item.uid, data: b64 });
       });
     });
   };
