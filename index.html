@@ -149,15 +149,15 @@
 
   <form id="form" novalidate>
     <div class="intro">
-      সব তথ্য আপনার জাতীয় পরিচয়পত্র ও সনদ অনুযায়ী লিখুন। <span class="req">*</span> চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে।<br>
-      <span style="font-size:14px">Write everything exactly as on your NID and certificates. Fields marked <span class="req">*</span> are required. Photos of documents taken with a phone are fine.</span>
+      এই ফরমটি সুপারভাইজার বা বিভাগীয় কো-অর্ডিনেটর পূরণ করবেন। প্রার্থীর তথ্য তার জাতীয় পরিচয়পত্র ও সনদ অনুযায়ী লিখুন। <span class="req">*</span> চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে।<br>
+      <span style="font-size:14px">To be filled in by the supervisor or department coordinator. Write the candidate's details exactly as on their NID and certificates. Fields marked <span class="req">*</span> are required. Phone photos of documents are fine.</span>
     </div>
 
     <section class="card">
-      <h2><span class="num">১</span><span>পদের তথ্য <small>Position</small></span></h2>
+      <h2><span class="num"></span><span>পদের তথ্য <small>Position</small></span></h2>
       <div class="grid">
         <div class="field" data-f="position">
-          <label class="lbl" for="position">যে পদে নিয়োগ পেয়েছেন <span class="req">*</span> <span class="en">Position</span></label>
+          <label class="lbl" for="position">প্রস্তাবিত পদ <span class="req">*</span> <span class="en">Proposed position</span></label>
           <select id="position" name="position" required></select>
           <div class="err">পদ বেছে নিন / Choose a position</div>
         </div>
@@ -167,14 +167,81 @@
           <div class="err">পদের নাম লিখুন / Write the position</div>
         </div>
         <div class="field" data-f="department">
-          <label class="lbl" for="department">বিভাগ / সেকশন <span class="en">Department / Section</span></label>
-          <input type="text" id="department" name="department" placeholder="e.g. Transport Section">
+          <label class="lbl" for="department">বিভাগ / সেকশন <span class="req">*</span> <span class="en">Department / Section</span></label>
+          <input type="text" id="department" name="department" placeholder="e.g. Transport Section" required>
+          <div class="err">বিভাগ / সেকশন লিখুন / Required</div>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="num">২</span><span>ব্যক্তিগত তথ্য <small>Personal information</small></span></h2>
+      <h2><span class="num"></span><span>নিয়োগের ধরন, যোগদান ও বেতন <small>Appointment, joining &amp; salary</small></span></h2>
+      <div class="grid">
+        <div class="field full" data-f="appointmentType">
+          <label class="lbl">নতুন পদ না প্রতিস্থাপন? <span class="req">*</span> <span class="en">New position or replacement?</span></label>
+          <div class="choices">
+            <label><input type="radio" name="appointmentType" value="New"> নতুন পদ / New</label>
+            <label><input type="radio" name="appointmentType" value="Replacement"> প্রতিস্থাপন / Replacement</label>
+          </div>
+          <div class="err">একটি বেছে নিন / Choose one</div>
+        </div>
+        <p class="hint full hidden" id="newNote" style="margin-top:-4px">নতুন পদের অনুমোদন এইচআর অফিস যুক্ত করবে, এখানে আর কিছু লাগবে না। · HR will attach the approval for a new position; nothing more is needed here.</p>
+      </div>
+      <div class="grid hidden" id="replaceBox">
+        <p class="hint full" style="margin-top:-4px"><b>যার স্থলে নিয়োগ</b> · Employee being replaced</p>
+        <div class="field" data-f="replacedName">
+          <label class="lbl" for="replacedName">পূর্ববর্তী কর্মীর নাম <span class="req">*</span> <span class="en">Previous employee's name</span></label>
+          <input type="text" id="replacedName" name="replacedName">
+          <div class="err">Required</div>
+        </div>
+        <div class="field" data-f="replacedId">
+          <label class="lbl" for="replacedId">পূর্ববর্তী কর্মীর আইডি <span class="req">*</span> <span class="en">Previous employee's ID</span></label>
+          <input type="text" id="replacedId" name="replacedId" inputmode="numeric" placeholder="7100XXXXX">
+          <div class="err">সঠিক আইডি দিন / Enter the employee ID (digits only)</div>
+        </div>
+        <div class="field full" data-f="replacedDesignation">
+          <label class="lbl" for="replacedDesignation">পূর্ববর্তী কর্মীর পদবি <span class="req">*</span> <span class="en">Previous employee's designation</span></label>
+          <input type="text" id="replacedDesignation" name="replacedDesignation">
+          <div class="err">Required</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field" data-f="joiningDate">
+          <label class="lbl" for="joiningDate">যোগদানের তারিখ <span class="req">*</span> <span class="en">Joining date</span></label>
+          <input type="date" id="joiningDate" name="joiningDate" required>
+          <div class="err">যোগদানের তারিখ দিন / Enter the joining date</div>
+        </div>
+        <div class="field" data-f="totalSalary">
+          <label class="lbl" for="totalSalary">মোট বেতন (টাকা) <span class="req">*</span> <span class="en">Total salary (BDT)</span></label>
+          <input type="text" id="totalSalary" name="totalSalary" inputmode="numeric" placeholder="18000" required>
+          <div class="err">শুধু সংখ্যা লিখুন, যেমন 18000 / Numbers only, e.g. 18000</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num"></span><span>সুপারভাইজার <small>Supervisor</small></span></h2>
+      <div class="grid">
+        <div class="field" data-f="supervisorName">
+          <label class="lbl" for="supervisorName">নাম <span class="req">*</span> <span class="en">Name</span></label>
+          <input type="text" id="supervisorName" name="supervisorName" required>
+          <div class="err">Required</div>
+        </div>
+        <div class="field" data-f="supervisorId">
+          <label class="lbl" for="supervisorId">কর্মী আইডি <span class="en">Employee ID</span></label>
+          <input type="text" id="supervisorId" name="supervisorId" inputmode="numeric" placeholder="7100XXXXX">
+          <div class="err">শুধু সংখ্যা / Digits only</div>
+        </div>
+        <div class="field full" data-f="supervisorDesignation">
+          <label class="lbl" for="supervisorDesignation">পদবি ও বিভাগ <span class="req">*</span> <span class="en">Designation &amp; section</span></label>
+          <input type="text" id="supervisorDesignation" name="supervisorDesignation" placeholder="Deputy Director, Transport Section" required>
+          <div class="err">Required</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num"></span><span>প্রার্থীর ব্যক্তিগত তথ্য <small>Candidate's personal information</small></span></h2>
       <div class="grid">
         <div class="field" data-f="nameEn">
           <label class="lbl" for="nameEn">নাম (ইংরেজিতে) <span class="req">*</span> <span class="en">Name in English</span></label>
@@ -256,7 +323,7 @@
     </section>
 
     <section class="card">
-      <h2><span class="num">৩</span><span>ঠিকানা <small>Address</small></span></h2>
+      <h2><span class="num"></span><span>ঠিকানা <small>Address</small></span></h2>
       <div class="grid">
         <div class="field full" data-f="presentAddress">
           <label class="lbl" for="presentAddress">বর্তমান ঠিকানা <span class="req">*</span> <span class="en">Present address</span></label>
@@ -301,7 +368,7 @@
     </section>
 
     <section class="card">
-      <h2><span class="num">৪</span><span>শিক্ষাগত যোগ্যতা <small>Education (latest)</small></span></h2>
+      <h2><span class="num"></span><span>শিক্ষাগত যোগ্যতা <small>Education (latest)</small></span></h2>
       <div class="grid">
         <div class="field" data-f="education">
           <label class="lbl" for="education">সর্বশেষ পাস <span class="req">*</span> <span class="en">Last exam passed</span></label>
@@ -342,7 +409,7 @@
     </section>
 
     <section class="card">
-      <h2><span class="num">৫</span><span>কাজের অভিজ্ঞতা <small>Work experience</small></span></h2>
+      <h2><span class="num"></span><span>কাজের অভিজ্ঞতা <small>Work experience</small></span></h2>
       <div class="grid">
         <div class="field" data-f="experienceYears">
           <label class="lbl" for="experienceYears">মোট অভিজ্ঞতা (বছর) <span class="en">Total years</span></label>
@@ -360,7 +427,7 @@
     </section>
 
     <section class="card hidden" id="licenceCard">
-      <h2><span class="num">৬</span><span>ড্রাইভিং লাইসেন্স <small>Driving licence</small></span></h2>
+      <h2><span class="num"></span><span>ড্রাইভিং লাইসেন্স <small>Driving licence</small></span></h2>
       <div class="grid">
         <div class="field" data-f="licenceNo">
           <label class="lbl" for="licenceNo">লাইসেন্স / রেফারেন্স নম্বর <span class="req">*</span> <span class="en">Licence or ref. no.</span></label>
@@ -384,8 +451,8 @@
     </section>
 
     <section class="card">
-      <h2><span class="num" id="refNum">৬</span><span>রেফারেন্স <small>Reference</small></span></h2>
-      <p class="hint">যার মাধ্যমে আবেদন করেছেন (ডিআইইউ কর্মী হলে আইডি দিন) · Who referred you (give the ID if they work at DIU)</p>
+      <h2><span class="num"></span><span>রেফারেন্স <small>Reference</small></span></h2>
+      <p class="hint">যার মাধ্যমে প্রার্থী এসেছেন (ডিআইইউ কর্মী হলে আইডি দিন) · Who referred the candidate (give the ID if they work at DIU)</p>
       <div class="grid">
         <div class="field" data-f="refName">
           <label class="lbl" for="refName">নাম <span class="req">*</span> <span class="en">Name</span></label>
@@ -408,7 +475,7 @@
     </section>
 
     <section class="card">
-      <h2><span class="num" id="docNum">৭</span><span>কাগজপত্র <small>Documents</small></span></h2>
+      <h2><span class="num"></span><span>কাগজপত্র <small>Documents</small></span></h2>
       <p class="hint">ছবি বা PDF দিন। একাধিক পাতা হলে সব পাতা যোগ করুন। · Photo or PDF; add every page.</p>
       <div id="docs"></div>
     </section>
@@ -423,10 +490,11 @@
 
   <div class="done" id="doneBox">
     <div class="tick">✓</div>
-    <h2>আপনার তথ্য জমা হয়েছে</h2>
-    <p>Your information has been received. Please keep this number:</p>
+    <h2>তথ্য জমা হয়েছে</h2>
+    <p>The candidate's information has been received. Please keep this number:</p>
     <div class="code" id="doneId"></div>
-    <p style="color:var(--muted);font-size:14px">প্রয়োজনে এইচআর অফিস আপনার সাথে যোগাযোগ করবে। · The HR office will contact you if anything else is needed.</p>
+    <p style="color:var(--muted);font-size:14px">প্রয়োজনে এইচআর অফিস যোগাযোগ করবে। · The HR office will contact you if anything else is needed.</p>
+    <p><a href="" style="color:var(--brand);font-weight:600">আরেকজন প্রার্থীর তথ্য দিন · Submit another candidate</a></p>
   </div>
 </div>
 
@@ -485,6 +553,7 @@ function session() {
   applyConfig(CONFIG, true);
   $('districts').innerHTML = DISTRICTS.map(function (d) { return '<option value="' + esc(d) + '">'; }).join('');
   $('position').addEventListener('change', onPosition);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=appointmentType]'), function (r) { r.addEventListener('change', onAppointment); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=idType]'), function (r) { r.addEventListener('change', onIdType); });
   ['input', 'change'].forEach(function (ev) {
     $('form').addEventListener(ev, function (e) {
@@ -496,6 +565,7 @@ function session() {
   loadDraft();
   onPosition();
   onIdType();
+  onAppointment();
   // Fetch the latest settings in the background (this also wakes the server up).
   if (API_URL) call('config').then(function (c) { applyConfig(c, false); }).catch(function () {});
 })();
@@ -542,9 +612,20 @@ function onPosition() {
   $('positionOtherWrap').classList.toggle('hidden', $('position').value !== '__other');
   var drv = isDriver();
   $('licenceCard').classList.toggle('hidden', !drv);
-  $('refNum').textContent = drv ? '৭' : '৬';
-  $('docNum').textContent = drv ? '৮' : '৭';
   Array.prototype.forEach.call(document.querySelectorAll('.driver-star'), function (s) { s.classList.toggle('hidden', !drv); });
+  renumber();
+}
+function onAppointment() {
+  var c = document.querySelector('input[name=appointmentType]:checked'), v = c ? c.value : '';
+  $('replaceBox').classList.toggle('hidden', v !== 'Replacement');
+  $('newNote').classList.toggle('hidden', v !== 'New');
+}
+// Number the visible sections 1, 2, 3 ... in Bengali digits.
+function renumber() {
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('section.card'), function (sec) {
+    if (!sec.classList.contains('hidden')) sec.querySelector('.num').textContent = bnNum(++n);
+  });
 }
 function onIdType() {
   var birth = document.querySelector('input[name=idType]:checked').value !== 'NID';
@@ -714,6 +795,20 @@ function validate(d) {
   var need = function (k, ok) { if (!ok) bad.push(k); };
   need('position', !!$('position').value);
   if ($('position').value === '__other') need('positionOther', !!$('positionOther').value.trim());
+  need('department', !!(d.department || '').trim());
+  need('appointmentType', d.appointmentType === 'New' || d.appointmentType === 'Replacement');
+  if (d.appointmentType === 'Replacement') {
+    need('replacedName', !!(d.replacedName || '').trim());
+    need('replacedDesignation', !!(d.replacedDesignation || '').trim());
+    need('replacedId', /^\d{5,12}$/.test(latin(d.replacedId).trim()));
+  }
+  var jd = d.joiningDate ? new Date(d.joiningDate) : null;
+  need('joiningDate', jd && Math.abs(Date.now() - jd.getTime()) < 2 * 31557600000);
+  var sal = Number(latin(d.totalSalary).replace(/[,\s]/g, ''));
+  need('totalSalary', sal >= 1000 && sal <= 1000000);
+  need('supervisorName', !!(d.supervisorName || '').trim());
+  need('supervisorDesignation', !!(d.supervisorDesignation || '').trim());
+  if (d.supervisorId) need('supervisorId', /^\d{5,12}$/.test(latin(d.supervisorId).trim()));
   need('nameEn', /^[A-Za-z][A-Za-z .'\-]{1,}$/.test((d.nameEn || '').trim()));
   need('nameBn', /[\u0980-\u09FF]/.test(d.nameBn || ''));
   ['fatherName', 'motherName', 'presentAddress', 'village', 'postOffice', 'policeStation', 'district', 'result', 'refName', 'education']
@@ -789,7 +884,11 @@ function onSubmit(e) {
   }).then(function (res) {
     // Renaming the files and emailing HR happen in this follow-up call, after the candidate already sees "done".
     session().then(function (s) { return call('finish', { sid: s.sid, key: s.key }, true); }).catch(function () {});
-    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    // Keep the supervisor's own details for their next candidate; clear the rest.
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ department: d.department, supervisorName: d.supervisorName,
+        supervisorDesignation: d.supervisorDesignation, supervisorId: d.supervisorId }));
+    } catch (e) {}
     $('overlay').classList.remove('show');
     $('form').classList.add('hidden');
     $('doneId').textContent = res.id;
