@@ -300,7 +300,7 @@
           <div class="err">Required</div>
         </div>
         <div class="field" data-f="supervisorId">
-          <label class="lbl" for="supervisorId">কর্মী আইডি <span class="en">Employee ID</span></label>
+          <label class="lbl" for="supervisorId">এমপ্লয়ী আইডি <span class="en">Employee ID</span></label>
           <input type="text" id="supervisorId" name="supervisorId" inputmode="numeric" placeholder="7100XXXXX">
           <div class="err">শুধু সংখ্যা / Digits only</div>
         </div>
@@ -536,7 +536,7 @@
           <input type="text" id="refDesignation" name="refDesignation" placeholder="Driver, Transport Section">
         </div>
         <div class="field" data-f="refId">
-          <label class="lbl" for="refId">কর্মী আইডি <span class="en">Employee ID</span></label>
+          <label class="lbl" for="refId">এমপ্লয়ী আইডি <span class="en">Employee ID</span></label>
           <input type="text" id="refId" name="refId" inputmode="numeric" placeholder="7100XXXXX">
         </div>
         <div class="field" data-f="refPhone">
@@ -548,7 +548,6 @@
 
     <section class="card">
       <h2><span class="num"></span><span>কাগজপত্র <small>Documents</small></span></h2>
-      <p class="hint">মোবাইলে তোলা ছবি দিলেই হবে। ছবি PNG এবং বাকি কাগজ PDF হিসেবে সংরক্ষণ হবে। · Phone photos are fine: the photo is saved as PNG and every other document as PDF.</p>
       <div id="docs"></div>
     </section>
 
@@ -679,10 +678,8 @@ function buildDocs() {
   $('docs').innerHTML = CONFIG.documents.map(function (d) {
     var star = (d.required === true ? ' <span class="req">*</span>' : '') +
       (d.required === 'driver' ? ' <span class="req driver-star hidden">*</span>' : '');
-    var how = d.key === 'photo' ? 'ফ্রেমে কেটে PNG হিসেবে সংরক্ষণ হবে · You crop it, it is saved as PNG'
-      : d.key === 'nid' ? '' : 'ছবি দিলে PDF হয়ে যাবে · Photos are saved as PDF';
     var head = '<div class="doc-head"><div class="doc-title">' + esc(d.bn) + star + '<span class="en">' + esc(d.en) + '</span>' +
-      (how ? '<span class="how">' + how + '</span>' : '') + '</div>' +
+      '</div>' +
       '<label class="pick' + (d.key === 'nid' ? ' birth-only' : '') + '">＋ ফাইল যোগ করুন<input type="file" data-pick accept="' +
       d.accept + '"' + (d.multiple ? ' multiple' : '') + '></label></div>';
     var nid = d.key !== 'nid' ? '' :
